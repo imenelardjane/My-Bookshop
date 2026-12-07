@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8"/>
+        <title> Payment - My Bookshop</title>
+        <link rel="stylesheet" href="css/index.css"/>
+    </head>
+    <script src="js/pay.js"></script>
+
+    <body>
+        
+        <!-- ========== HEADER SECTION ========== -->
+        <header>
+          <img class="logo" src="./images/logo.png" alt="Bookshop">
+            <div class="header-title-row">
+              <h1>My Bookshop</h1>
+              <a href="pay.html"><img src="./images/basket.png" alt="basket" id="basket"></a>
+               <!--Menu(resp)-->
+              <a href="pay.html"><img src="./images/basketSS.png" alt="basket" id="basket-small-screen"></a>
+              <button class="hamburger" id="hamburger">☰</button>
+            </div>
+          <nav>
+            <ul id="navigation">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </nav>
+        </header>
+       
+       <!-- ========== MAIN SECTION ========== -->
+        <main>
+          <div id="main-content-pay">
+           <!-- Order Summary -->
+            <h3>Order Summary</h3>
+            <div id="book_list"></div>
+            <h4 id="total_price"> Total: £0.00</h4>
+
+            <h2>Secure Payment</h2>
+            <div class="card-icons">
+              <p>Debit / Credit Card</p>
+              <span class="card-badge mastercard"><a href="#">MASTERCARD</a></span>
+              <span class="card-badge visa"><a href="#">VISA</a></span>
+              <span class="card-badge amex"><a href="#">AMEX</a></span>
+            </div>
+
+           <!-- Payment box -->
+            <div class="payment-box">
+              <form id="paymentForm">
+
+
+               <!-- Card Number -->
+                <div class="form-row">
+                  <label for="CardNumber">Card Number: </label>
+                  <input type="text" id="CardNumber" placeholder="Enter 16-digit card number" maxlength="16" required><br>
+                </div>
+
+               <!-- Expiration date -->
+                <div class="form-row">
+                  <label for="expiration">Expiration Date: </label>
+                  <select id="exp_month">
+                    <option value="-1">Month</option>
+                    <option value="0">1-January</option>
+                    <option value="1">2-February</option>
+                    <option value="2">3-March</option>
+                    <option value="3">4-April</option>
+                    <option value="4">5-May</option>
+                    <option value="5">6-June</option>
+                    <option value="6">7-July</option>
+                    <option value="7">8-August</option>
+                    <option value="8">9-September</option>
+                    <option value="9">10-October</option> 
+                    <option value="10">11-November</option>
+                    <option value="11">12-December</option>
+                  </select>
+
+                  <select id="exp_year">
+                    <option value="-1">Year</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                    <option value="2031">2031</option>
+                    <option value="2032">2032</option>
+                    <option value="2033">2033</option>
+                    <option value="2034">2034</option>
+                    <option value="2035">2035</option>
+                    <option value="2036">2036</option>
+                  </select><br>
+                </div>
+             
+               <!-- Security Code -->
+                <div class="form-row">
+                  <label for="CVV">Security Code: </label>
+                  <input type="text" id="CVV" placeholder="CVV" minlength="3" maxlength="4"><br>
+                  <p id="hint">(3-4 digit code normally on the back of your card)</p><br>
+                </div>
+
+               <!-- Button and feedback -->
+                <div class="form-row btn-row">
+                  <button class="btn-continue" id="continueBtn" type="button">Continue</button>
+                  <div id="spinner" style="display:none;">⏳ Processing your payment, please wait…</div>
+                  <div id="result" style="display:none;"></div> 
+                  <div id="error-msg" style="display: none;">We were not able to proceed your payment</div>
+                </div>
+              </form> 
+            </div>
+          </div>
+        </main>
+
+
+       <!-- ========== FOOTER SECTION ========== -->
+        <footer>
+
+          <div id="footer-content">
+
+            <div class="footer-section">
+              <h3>My Bookshop</h3>
+              <p>Discover the best North African literature. </p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick links</h4>
+             <ul>
+               <li><a href="index.html">Home</a></li>
+               <li><a href="about.html">About Us</a></li>
+               <li><a href="contact.html">Contact Us</a></li>
+               <li><a href="#">Delivery Policy</a></li>
+               <li><a href="#">Returns &amp; Refunds</a></li>
+             </ul>
+            </div>
+
+            <div class="footer-section">
+              <h4>Contact Us</h4>
+             <p>📧 info@mybookshop.com</p>
+             <p>📞 +44 123 456 7890</p>
+             <p>📍 Manchester, UK</p>
+            </div>
+
+           <div class="footer-section">
+              <h4>Follow Us</h4>
+             <ul>
+               <li><a href="#">Facebook</a></li>
+               <li><a href="#">Instagram</a></li>
+               <li><a href="#">Twitter</a></li>
+             </ul>
+           </div>
+         
+          </div>
+          <div id="footer-bottom">
+            <p>© 2026 My Bookshop. All rights reserved.</p>
+          </div> 
+
+        </footer>
+   
+      <script src="js/hamburger.js"></script>
+      <script src="js/basket.js"></script>
+      <script>displayOrderSummary()</script>
+    </body>
+
+
+
+</html>
